@@ -1,0 +1,656 @@
+
+/* ==========================================
+   SIGRP-ITTLA
+   LOGIN - DESIGN SYSTEM
+========================================== */
+
+/* VARIABLES GENERALES */
+
+:root {
+    --neon: #B5FF35;
+
+    --bg: #101713;
+    --surface: #19231C;
+    --input: #202D24;
+
+    --text: #F3F6F0;
+    --muted: #98A398;
+
+    --border: #2B392E;
+    --danger: #FF7777;
+
+    --accent: #B5FF35;
+    --accent-hover: #C6FF65;
+
+    --shadow: 0 15px 45px rgba(0, 0, 0, .15);
+}
+
+/* MODO CLARO */
+
+[data-theme="light"] {
+
+    --bg: #F5F7F2;
+    --surface: #FFFFFF;
+    --input: #F1F4ED;
+
+    --text: #1C2920;
+    --muted: #68766A;
+
+    --border: #DCE5D7;
+    --danger: #C03939;
+
+    /* Verde con contraste sobre blanco */
+    --accent: #638F20;
+    --accent-hover: #527A18;
+
+    --shadow: 0 15px 45px rgba(30, 50, 30, .07);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* CONTENEDOR */
+
+.page {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 7%;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 65px;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+
+    min-width: 0;
+}
+
+.header-logo {
+    display: block;
+
+    width: 190px;
+    max-width: 100%;
+    max-height: 65px;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* BOTÓN DE TEMA */
+
+.theme-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 42px;
+    padding: 0 16px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: .2s ease;
+}
+
+.theme-button:hover {
+    border-color: var(--accent);
+}
+
+.theme-icon {
+    font-size: 17px;
+    color: var(--accent);
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.main {
+    flex: 1;
+
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto;
+    padding: 65px 0;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(320px, 430px);
+
+    align-items: center;
+    gap: clamp(45px, 8vw, 100px);
+}
+
+/* ==========================================
+   PRESENTACIÓN
+========================================== */
+
+.intro {
+    width: 100%;
+    max-width: 570px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+
+    margin-bottom: 28px;
+}
+
+.eyebrow::before {
+    content: "";
+
+    width: 25px;
+    height: 2px;
+
+    flex-shrink: 0;
+
+    background: var(--accent);
+}
+
+/* CONTENEDOR DEL LOGO */
+
+.intro-logo-container {
+    width: 100%;
+    max-width: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.main-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 550px;
+
+    height: auto;
+    max-height: 230px;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* TEXTO DESCRIPTIVO */
+
+.intro-description {
+    max-width: 430px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.intro-line {
+    width: 60px;
+    height: 4px;
+
+    margin-top: 28px;
+
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+.login {
+    width: 100%;
+    min-width: 0;
+}
+
+.login-heading {
+    margin-bottom: 32px;
+}
+
+.login-tag {
+    display: inline-block;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+
+    margin-bottom: 14px;
+}
+
+.login-heading h1 {
+    color: var(--text);
+
+    font-size: 29px;
+    font-weight: 750;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   FORMULARIO
+========================================== */
+
+.form-group {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 650;
+
+    margin-bottom: 10px;
+}
+
+/* INPUTS */
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-group input {
+    display: block;
+
+    width: 100%;
+    height: 49px;
+
+    padding: 0 15px;
+
+    background: var(--input);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    transition: .2s ease;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+    opacity: .8;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.password-input {
+    padding-right: 85px !important;
+}
+
+/* MOSTRAR CONTRASEÑA */
+
+.show-password {
+    position: absolute;
+
+    right: 13px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: none;
+
+    color: var(--accent);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   BOTÓN PRINCIPAL
+========================================== */
+
+.submit-button {
+    width: 100%;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    background: var(--accent);
+    color: #101713;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: .4px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.submit-button:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
+}
+
+.button-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* ==========================================
+   ERRORES
+========================================== */
+
+.login-error {
+    padding: 13px 15px;
+
+    margin-bottom: 22px;
+
+    background: color-mix(in srgb, var(--danger) 9%, transparent);
+
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    border-radius: 9px;
+
+    color: var(--danger);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PIE DEL LOGIN
+========================================== */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.footer-indicator {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ==========================================
+   FOOTER GENERAL
+========================================== */
+
+.footer {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .main {
+        grid-template-columns: 1fr;
+        gap: 55px;
+
+        max-width: 520px;
+
+        padding: 55px 0;
+    }
+
+    .intro {
+        max-width: 100%;
+    }
+
+    .intro-logo-container {
+        max-width: 480px;
+    }
+
+    .main-logo {
+        max-height: 190px;
+    }
+
+    .login {
+        max-width: 480px;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding: 20px 6%;
+    }
+
+    .navbar {
+        min-height: 55px;
+    }
+
+    .header-logo {
+        width: 145px;
+        max-height: 50px;
+    }
+
+    .theme-button {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 45px 0;
+        gap: 40px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .main-logo {
+        max-height: 150px;
+    }
+
+    .intro-description {
+        font-size: 13px;
+    }
+
+    .login-heading h1 {
+        font-size: 26px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        line-height: 1.7;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* Fondo oscuro exclusivo para los logotipos */
+
+/* LOGOTIPOS SIN FONDOS */
+
+.brand {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+}
+
+.intro-logo-container {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent;
+    padding: 0;
+}
+/* REGISTRO DE ALUMNOS */
+
+.register-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.register-link a {
+    color: var(--accent);
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* MENSAJE DE REGISTRO EXITOSO */
+
+.login-success {
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    background: rgba(80, 190, 120, .10);
+    border: 1px solid rgba(80, 190, 120, .25);
+    border-radius: 9px;
+    color: #72D99A;
+    font-size: 12px;
+    line-height: 1.5;
+}
